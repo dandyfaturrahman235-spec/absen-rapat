@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Daftar Hadir Rapat</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#e7efec;color:#1d2b28;font:16px/1.5 Roboto,"Segoe UI",Arial,sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px 12px 40px}
+.kartu{background:#fff;border:1px solid #d3dfdb;border-radius:10px;padding:20px;margin-bottom:12px}
+.kepala{padding:0;overflow:hidden}
+.kepala svg{display:block;width:100%;height:auto}
+.kepala div{padding:18px 20px 20px}
+h1{font-size:23px;line-height:1.3;margin:0 0 8px;font-weight:600}
+p{margin:0}
+.kecil{color:#50625d;font-size:14px}
+label,.judul{display:block;font-weight:600;margin-bottom:2px}
+.w{color:#b3261e}
+input{width:100%;margin-top:10px;padding:12px;font:inherit;border:1px solid #8a9c97;border-radius:8px;background:#fff;color:inherit}
+input:focus,canvas:focus,button:focus-visible{outline:3px solid #8fc7b9;outline-offset:1px;border-color:#0b5e50}
+.salah input,.salah .papan{border-color:#b3261e}
+.galat{display:none;color:#b3261e;font-size:14px;margin-top:6px}
+.salah .galat{display:block}
+.papan{position:relative;margin-top:10px;border:1px solid #8a9c97;border-radius:8px;overflow:hidden;background:#fff}
+canvas{display:block;width:100%;height:210px;touch-action:none;cursor:crosshair}
+.garis{position:absolute;left:24px;right:24px;bottom:48px;border-top:1px dashed #a9b8b4;pointer-events:none}
+button{font:inherit;font-weight:600;border-radius:8px;cursor:pointer;min-height:44px}
+#hapus{margin-top:10px;padding:8px 16px;background:#fff;border:1px solid #8a9c97;color:#0b5e50}
+#kirim{width:100%;padding:14px;border:0;background:#0b5e50;color:#fff;font-size:17px}
+#kirim:disabled{opacity:.65;cursor:wait}
+#pesan{display:none;margin-bottom:12px;padding:12px 14px;border-radius:8px;background:#fbe9e7;color:#8c1d18}
+#selesai{display:none;text-align:center;padding:36px 20px}
+#selesai h2{margin:12px 0 6px;font-size:22px}
+</style>
+</head>
+<body>
+<main>
+  <section class="kartu kepala">
+    <svg viewBox="0 0 640 150" aria-hidden="true">
+      <defs><pattern id="p" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M20 4L36 20L20 36L4 20zM8.7 8.7H31.3V31.3H8.7z" fill="none" stroke="#e9c878" stroke-width=".8"/></pattern></defs>
+      <rect width="640" height="150" fill="#0b5e50"/><rect width="640" height="150" fill="url(#p)" opacity=".2"/>
+      <g fill="#083f36"><circle cx="150" cy="70" r="15"/><path d="M122 118q0-29 28-29t28 29z"/><circle cx="490" cy="70" r="15"/><path d="M462 118q0-29 28-29t28 29z"/></g>
+      <g fill="#f3e6c4"><circle cx="235" cy="62" r="17"/><path d="M203 118q0-34 32-34t32 34z"/><circle cx="405" cy="62" r="17"/><path d="M373 118q0-34 32-34t32 34z"/></g>
+      <g fill="#e9c878"><circle cx="320" cy="52" r="20"/><path d="M282 118q0-41 38-41t38 41z"/></g>
+      <rect x="90" y="112" width="460" height="13" rx="6.5" fill="#fff"/><rect y="144" width="640" height="6" fill="#e0b65c"/>
+    </svg>
+    <div><p class="kecil">Daftar Hadir</p><h1 id="judul">Rapat Pelaksanaan Program Pelatihan dan Pengembangan Sumber Daya Manusia Tahun Anggaran 2027</h1><p id="ket">Mohon Bapak/Ibu peserta rapat mengisi daftar hadir ini dengan lengkap dan benar.</p></div>
+  </section>
+
+  <form id="f" novalidate>
+    <div class="kartu"><label for="nama">Nama Lengkap <span class="w">*</span></label><p class="kecil">Tuliskan beserta gelar</p>
+      <input id="nama" maxlength="120" autocomplete="name"><p class="galat">Nama wajib diisi.</p></div>
+    <div class="kartu"><label for="nip">NIP <span class="w">*</span></label><p class="kecil">18 digit. Isi tanda (-) jika tidak memiliki NIP</p>
+      <input id="nip" maxlength="30" autocomplete="off"><p class="galat">NIP harus 18 digit, atau isi tanda (-).</p></div>
+    <div class="kartu"><label for="satker">Satuan Kerja (Satker) <span class="w">*</span></label><p class="kecil">Tuliskan nama satker atau unit kerja secara lengkap</p>
+      <input id="satker" maxlength="200" autocomplete="organization"><p class="galat">Satker wajib diisi.</p></div>
+    <div class="kartu"><label for="jabatan">Jabatan <span class="w">*</span></label><p class="kecil">Tuliskan jabatan saat ini</p>
+      <input id="jabatan" maxlength="150" autocomplete="organization-title"><p class="galat">Jabatan wajib diisi.</p></div>
+    <div class="kartu" id="kttd"><span class="judul">Tanda Tangan <span class="w">*</span></span><p class="kecil">Goreskan jari atau mouse di dalam kotak</p>
+      <div class="papan"><div class="garis"></div><canvas id="ttd" role="img" aria-label="Kotak tanda tangan"></canvas></div>
+      <p class="galat">Tanda tangan wajib diisi.</p><button type="button" id="hapus">Hapus dan ulangi</button></div>
+    <div id="pesan" role="alert"></div>
+    <button id="kirim">Kirim</button>
+  </form>
+  <section class="kartu" id="selesai" role="status">
+    <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#0b5e50"/><path d="M19 33l9 9 18-20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h2>Kehadiran tercatat</h2><p id="bukti"></p>
+  </section>
+  <section class="kartu" id="tutup" style="display:none"><p>Absen untuk rapat ini sudah ditutup.</p></section>
+</main>
+<script>
+(function () {
+  var f = document.getElementById('f'); if (!f) return;
+  function el(i) { return document.getElementById(i); }
+  var URL_ABSEN = 'https://script.google.com/macros/s/AKfycbySPo3ck5EnIsd22B-8NRBNdF-0D3M1mM5Ngy-0ZOwErwIhSJMHlT47_7it6BK9Iube/exec';
+  fetch(URL_ABSEN + '?api=1', { credentials: 'omit' }).then(function (r) { return r.json(); }).then(function (a) {
+    if (a.judul) el('judul').textContent = a.judul;
+    el('ket').textContent = a.keterangan || '';
+    if (a.buka === false) { f.style.display = 'none'; el('tutup').style.display = 'block'; }
+  }).catch(function () {});
+  var c = el('ttd'), g = c.getContext('2d'), goresan = [], kini = null;
+
+  function gambar(ctx, w, h, tebal) {
+    ctx.lineWidth = tebal; ctx.lineCap = ctx.lineJoin = 'round'; ctx.strokeStyle = ctx.fillStyle = '#10243f';
+    goresan.forEach(function (s) {
+      ctx.beginPath();
+      if (s.length === 1) { ctx.arc(s[0][0] * w, s[0][1] * h, tebal * .7, 0, 7); ctx.fill(); return; }
+      ctx.moveTo(s[0][0] * w, s[0][1] * h);
+      for (var i = 1; i < s.length - 1; i++)
+        ctx.quadraticCurveTo(s[i][0] * w, s[i][1] * h, (s[i][0] + s[i + 1][0]) / 2 * w, (s[i][1] + s[i + 1][1]) / 2 * h);
+      ctx.lineTo(s[s.length - 1][0] * w, s[s.length - 1][1] * h); ctx.stroke();
+    });
+  }
+  function ulang() {
+    var r = c.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+    if (!r.width) return;
+    c.width = r.width * d; c.height = r.height * d; g.setTransform(d, 0, 0, d, 0, 0); gambar(g, r.width, r.height, 2.6);
+  }
+  function titik(e) { var r = c.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; }
+  c.addEventListener('pointerdown', function (e) {
+    if (kini || (e.pointerType === 'mouse' && e.button)) return;
+    e.preventDefault(); c.setPointerCapture(e.pointerId); kini = [titik(e)]; kini.id = e.pointerId;
+    goresan.push(kini); el('kttd').classList.remove('salah'); ulang();
+  });
+  c.addEventListener('pointermove', function (e) {
+    if (!kini || e.pointerId !== kini.id) return;
+    (e.getCoalescedEvents && e.getCoalescedEvents().length ? e.getCoalescedEvents() : [e]).forEach(function (x) { kini.push(titik(x)); }); ulang();
+  });
+  ['pointerup', 'pointercancel'].forEach(function (n) { c.addEventListener(n, function (e) { if (kini && e.pointerId === kini.id) kini = null; }); });
+  window.addEventListener('resize', ulang); ulang();
+  el('hapus').onclick = function () { goresan = []; kini = null; ulang(); };
+
+  function panjang() {
+    var t = 0; goresan.forEach(function (s) { for (var i = 1; i < s.length; i++) t += Math.hypot(s[i][0] - s[i - 1][0], s[i][1] - s[i - 1][1]); }); return t;
+  }
+  function hasil() {
+    var r = c.getBoundingClientRect(), k = document.createElement('canvas'); k.width = 600; k.height = Math.round(600 * r.height / r.width);
+    var x = k.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, k.width, k.height); gambar(x, k.width, k.height, 2.6 * 600 / r.width);
+    return k.toDataURL('image/png');
+  }
+  function tampil(p) { el('pesan').textContent = p || ''; el('pesan').style.display = p ? 'block' : 'none'; }
+  function sibuk(b) { el('kirim').disabled = b; el('kirim').textContent = b ? 'Mengirim...' : 'Kirim'; }
+  ['nama', 'nip', 'satker', 'jabatan'].forEach(function (i) { el(i).oninput = function () { this.parentNode.classList.remove('salah'); }; });
+
+  f.onsubmit = function (e) {
+    e.preventDefault(); if (el('kirim').disabled) return; tampil('');
+    var d = {}, awal = null;
+    ['nama', 'nip', 'satker', 'jabatan'].forEach(function (i) {
+      d[i] = el(i).value.trim(); if (i === 'nip') d.nip = d.nip.replace(/\s/g, '');
+      var s = i === 'nip' ? !/^(\d{18}|-)$/.test(d.nip) : !d[i];
+      el(i).parentNode.classList.toggle('salah', s); if (s && !awal) awal = el(i);
+    });
+    var st = panjang() < .15; el('kttd').classList.toggle('salah', st); if (st && !awal) awal = c;
+    if (awal) { awal.scrollIntoView({ block: 'center' }); if (awal !== c) awal.focus({ preventScroll: true }); return; }
+    d.ttd = hasil(); sibuk(true);
+    fetch(URL_ABSEN, { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) })
+      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        if (!r.ok) { sibuk(false); tampil(r.pesan || 'Gagal mengirim. Silakan coba lagi.'); return; }
+        f.style.display = 'none'; el('bukti').textContent = r.nama + ', ' + r.waktu; el('selesai').style.display = 'block'; window.scrollTo(0, 0);
+      })
+      .catch(function () { sibuk(false); tampil('Gagal mengirim. Periksa koneksi internet, lalu tekan Kirim lagi.'); });
+  };
+})();
+</script>
+</body>
+</html>
